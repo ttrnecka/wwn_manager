@@ -12,6 +12,8 @@ on:
 
 jobs:
   claude-review:
+    # Only run on github.com, not on GitHub Enterprise Server
+    if: ${{ github.server_url == 'https://github.com' }}
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
